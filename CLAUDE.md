@@ -166,7 +166,6 @@ di komponen mana pun akan ketahuan di situ.
 
 Cakupannya sengaja terbatas pada bagian yang mahal kalau rusak: harga,
 diskon, ongkir, validasi, login, dan keselarasan berkas yang wajib sinkron.
-Daftar lengkap dan alasannya ada di [RENCANA-TESTING.md](RENCANA-TESTING.md).
 
 - Berkas test diletakkan di sebelah berkas yang dites, dengan nama yang sama
   ditambah `.test`: `cart.service.js` → `cart.service.test.js`.
@@ -187,8 +186,8 @@ Daftar lengkap dan alasannya ada di [RENCANA-TESTING.md](RENCANA-TESTING.md).
   yang perlu dites dipindah dulu dari komponen ke berkas sendiri, di commit
   `refactor(...)` terpisah dari commit `test(...)`.
 - Test mencatat perilaku yang ada, bukan yang seharusnya. Kalau menemukan
-  perilaku yang terlihat salah, catat di bagian "Temuan" di
-  `RENCANA-TESTING.md`; perbaikannya masuk commit `fix(...)` tersendiri.
+  perilaku yang terlihat salah, jelaskan dalam komentar di atas test itu;
+  perbaikannya masuk commit `fix(...)` tersendiri.
 - Berkas test backend ikut diformat prettier (pola `src/**/*.js` sudah
   mencakupnya). Berkas test frontend mengikuti gaya frontend, tanpa prettier.
 

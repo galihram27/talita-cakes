@@ -350,8 +350,10 @@ describe("pembacaan produk", () => {
    });
 
    // Komentar di getProductById menyebut "tidak ada" tidak ikut tersimpan di
-   // cache, padahal cached() menyimpan null juga. Lihat bagian "Temuan" di
-   // RENCANA-TESTING.md.
+   // cache, padahal cached() menyimpan null juga, jadi id yang tidak ada
+   // dijawab dari cache selama 5 menit. Dampaknya kecil karena setiap
+   // perubahan produk mengosongkan cache. Belum diputuskan: perbaiki kodenya
+   // atau komentarnya.
    it("jawaban 'tidak ada' ikut tersimpan di cache", async () => {
       productRepository.findProductById.mockResolvedValue(null);
       await expect(getProductById("prod-x")).rejects.toThrow();

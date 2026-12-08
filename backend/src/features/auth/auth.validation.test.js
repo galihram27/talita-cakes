@@ -154,8 +154,8 @@ describe("kode OTP", () => {
    });
 
    // Skema hanya memeriksa panjang, bukan isi. Tidak berbahaya karena kode
-   // tetap dicocokkan dengan hash-nya, tapi dicatat di bagian "Temuan"
-   // RENCANA-TESTING.md.
+   // tetap dicocokkan dengan hash-nya. Belum diputuskan apakah skema perlu
+   // diperketat menjadi angka saja.
    it("masih menerima 6 karakter yang bukan angka", () => {
       expect(withCode("abcdef").success).toBe(true);
    });

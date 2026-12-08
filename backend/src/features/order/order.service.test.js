@@ -177,8 +177,9 @@ describe("previewCheckout", () => {
    });
 
    // Harga yang dipakai adalah harga yang dihitung server saat barang masuk
-   // keranjang, bukan harga produk saat checkout. Lihat bagian "Temuan" di
-   // RENCANA-TESTING.md.
+   // keranjang, bukan harga produk saat checkout. Akibatnya, kalau admin
+   // mengubah harga setelah barang masuk keranjang, pembeli membayar harga
+   // lama. Belum diputuskan: disengaja atau perlu dihitung ulang.
    it("memakai harga yang tersimpan di keranjang", async () => {
       const summary = await previewCheckout(USER, pickup);
       expect(summary.items.map((i) => i.price)).toEqual(["150000", "75000"]);
@@ -258,7 +259,7 @@ describe("confirmCheckout", () => {
 
    // Komentar di confirmCheckout menyebut data penerima tidak ikut tersimpan
    // untuk PICKUP, tapi pemeriksaan "untuk orang lain" tidak melihat cara
-   // pengambilan. Lihat bagian "Temuan" di RENCANA-TESTING.md.
+   // pengambilan. Belum diputuskan mana yang benar, kode atau komentarnya.
    it("ambil sendiri masih menyimpan nama penerima kalau client mengirim FOR_SOMEONE_ELSE", async () => {
       await confirmCheckout(USER, {
          ...pickup,

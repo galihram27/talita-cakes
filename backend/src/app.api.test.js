@@ -32,8 +32,9 @@ describe("app.js: jawaban umum", () => {
    });
 
    // Mencatat perilaku sekarang: statusnya sudah benar (400), tapi pesannya
-   // "Internal Server Error" karena error dari body-parser bukan AppError.
-   // Lihat "Temuan" di RENCANA-TESTING.md.
+   // "Internal Server Error" dan tercatat di log sebagai error tak terduga,
+   // karena error dari body-parser bukan AppError. Belum diputuskan; bisa
+   // ditangani di errorHandler.js seperti kasus 413.
    it("JSON yang rusak dijawab 400", async () => {
       const log = vi.spyOn(console, "error").mockImplementation(() => {});
 
